@@ -1,0 +1,34 @@
+#!/bin/bash
+
+
+# Quick check for npm; install via dnf if missing
+command -v npm >/dev/null 2>&1 || sudo dnf install -y npm
+
+sudo npm install -g @openai/codex@latest
+sudo npm install -g @google/gemini-cli@latest # see Note A: Updating Gemini
+sudo npm install -g @anthropic-ai/claude-code
+# sudo npm install -g @google/jules@latest
+/home/chuck/install_antigravity.sh update
+# Antigravity install/update/remove script: /home/chuck/install_antigravity.sh
+
+# ok if this prints "No extensions to update." -> means all are up to date
+# check installed extensions with 'gemini extensions list'
+# gemini extensions install --consent https://github.com/upstash/context7
+# gemini extensions install --consent https://github.com/github/github-mcp-server
+# gemini extensions install --consent https://github.com/gemini-cli-extensions/jules
+# gemini extensions install --consent https://github.com/gemini-cli-extensions/conductor --auto-update
+# gemini extensions install --consent https://github.com/josstei/maestro-gemini
+# gemini extensions update --all
+
+# Context7 MCP for codex and claude
+# codex mcp add context7 -- npx -y @upstash/context7-mcp
+# claude mcp add --scope user context7 -- npx -y @upstash/context7-mcp
+# gemini mcp add --scope user context7 npx -y @upstash/context7-mcp
+
+# Note A: Updating Gemini
+# - will update all models
+# - gemini-cli SHOULD auto-update,
+#   , but as of 10-7-25,
+#   , saw that there was a update but that it was not applied
+#   , ... the following line successfully updated gemini-cli
+# sudo npm update -g @google/gemini-cli
